@@ -31,3 +31,7 @@ Fixade utskriften efter varje runda och gjorde det omöljigt att stoppa in samma
 Leo Syrencrantz 26 november
 
 Fixade utskriften vid vinst och så att spelet vet ifall du har vunnit. Kan vara enklare att skriva om utskrift blocket från grunden. Kommer fortsätta med det och att städa upp variablerna och blocken och stoppa in allt i funktioner
+
+Leo Syrencrantz 30 november
+
+fixade utskriften på mastermind så att de är i korret ordning har kvar att lägga till catch satser för att fixa problemet med att spelet kraschar ifall man stoppar in ingen input
