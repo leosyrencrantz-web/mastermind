@@ -11,11 +11,14 @@ feedback_list = []
 
 
 while True:
-    nivå = int(input("Ange önskad nivå: lättare (1), svårare (2) ->"))
-    if nivå == 1 or nivå == 2 :
-        break
-    else :
-        None
+    try:
+        nivå = int(input("Ange önskad nivå: lättare (1), svårare (2) ->"))
+        if nivå == 1 or nivå == 2 :
+            break
+        else :
+            None
+    except ValueError :
+        pass
 
 i = 0 
 rand_num = []
