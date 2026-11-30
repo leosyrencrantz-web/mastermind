@@ -102,16 +102,15 @@ while antal_omgångar_körda  < antal_omgångar and win_state == False :
     if win_state == False :
         while True :
             answ = input("vill du köra en gång till? y/n")
-            if answ == "y" or "n" :
+            if answ == "y" :
+                break
+            elif answ == "n" :
+                win_state = True
+                print("congrats you gave up ")
                 break
             else :
                 continue
-            
-        if answ == "y" :
-            pass
-        elif answ == "n" :
-            win_state = True
-            print("congrats you gave up ")
+
 
 
     elif win_state == True :
