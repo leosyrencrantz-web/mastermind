@@ -1,4 +1,5 @@
 import random
+import sys
 print("✔")
 print("■")
 print("Datorn kommer att slumpa fram en kod på fyra siffror mellan 1 och 6\n Du ska försöka gissa denna kods siffror på max 12 drag\nEfter respektive gissning så kommer du få en respons:\nFör varje korrekt gissad siffra på korrekt plats i koden:✔\nFör varje korrekt gissad siffra på fel plats i koden:■\nför dem siffror som inte finns med i koden ges ingen markering")
@@ -83,26 +84,43 @@ while antal_omgångar_körda  < antal_omgångar and win_state == False :
     feedback = f"{"✔"*exakt_rätt}{"■"*fel_plats}"
     feedback_list.append(feedback)  
     print(f"DRAG#        Drag        Feedback")
-    
-    if win_state == False :
-        for i in range(antal_omgångar_körda+1) :
-            print(i+1, end = " ")
-            print(5 * " " , end = " ")
-            print(gissningar_list[i], end = " ")
-            print(5 * " ", end = " " )
-            print(feedback_list[i])
-    elif win_state == True :
-        for x in range(12,antal_omgångar_körda -1,-1) :
-            print(x)
+    print(feedback_list[0])
+    for i in range(12,0,-1) :
         
-        for i in range(antal_omgångar_körda,0,-1) :
-            print(i+1, end = " ")
-            print(5 * " " , end = " ")
-            print(gissningar_list[i], end = " ")
-            print(5 * " ", end = " " )
-            print(feedback_list[i])
+        print(i, end = "")
+        print(" " * 5, end = " ")
+        try :
+            print(feedback_list[i-1], end = " ")
+        except IndexError :
+            pass
+        print(" "* 5 , end = " ")
+        try :
+            print(gissningar_list[i-1])
+        except IndexError :
+            print("")
+
+    if win_state == False :
+        while True :
+            answ = input("vill du köra en gång till? y/n")
+            if answ == "y" or "n" :
+                break
+            else :
+                continue
+            
+        if answ == "y" :
+            pass
+        elif answ == "n" :
+            win_state = True
+            print("congrats you gave up ")
 
 
+    elif win_state == True :
+        print("congrats du har vunnit :congrats du har vunnit :3")
+    
+
+
+
+   
 
 
     antal_omgångar_körda  = antal_omgångar_körda  + 1
