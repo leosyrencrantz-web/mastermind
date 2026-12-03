@@ -1,8 +1,9 @@
 import random
-import sys
-print("✔")
-print("■")
-print("Datorn kommer att slumpa fram en kod på fyra siffror mellan 1 och 6\n Du ska försöka gissa denna kods siffror på max 12 drag\nEfter respektive gissning så kommer du få en respons:\nFör varje korrekt gissad siffra på korrekt plats i koden:✔\nFör varje korrekt gissad siffra på fel plats i koden:■\nför dem siffror som inte finns med i koden ges ingen markering")
+
+
+
+
+print("Datorn kommer att slumpa fram en kod på fyra siffror mellan 1 och 6\n Du ska försöka gissa denna kods siffror på max 12 drag\nEfter respektive gissning så kommer du få en respons:\nFör varje korrekt gissad siffra på korrekt plats i koden:X\nFör varje korrekt gissad siffra på fel plats i koden:O\nför dem siffror som inte finns med i koden ges ingen markering")
 
 print("\n\nDu får välja mellan två svårighetsnivåer:\nLättare nivå: Alla siffror är garanterat olika\nSvårare nivå: Det kan finnas en upprepning av en eller flera siffror")
 win_state = False
@@ -43,8 +44,6 @@ elif nivå == 2 :
         rand_num.append(rand)
         i = i + 1
 
-print(rand_num)
-
 antal_omgångar = 12
 antal_omgångar_körda = 0
 while antal_omgångar_körda  < antal_omgångar and win_state == False :
@@ -67,14 +66,13 @@ while antal_omgångar_körda  < antal_omgångar and win_state == False :
         else :
             print("kom ihåg endast fyra styck ints")
             None
-    print("this has endend") 
-    print(gissning)
+    
     gissningar_list.append(gissning)
     
     exakt_rätt = 0
     fel_plats = 0
     i = 0
-    while i< 4 or 1 == 4 :
+    while i< 4 :
         if rand_num[i] == int(gissning[i]) :
             exakt_rätt = exakt_rätt + 1
         elif int(gissning[i]) in rand_num :
@@ -84,23 +82,23 @@ while antal_omgångar_körda  < antal_omgångar and win_state == False :
         i = i + 1 
     
     
-    feedback = f"{"✔"*exakt_rätt}{"■"*fel_plats}"
+    feedback = f"{"X"*exakt_rätt}{"O"*fel_plats}"
     feedback_list.append(feedback)  
-    print(f"DRAG#        Drag        Feedback")
-    print(feedback_list[0])
-    for i in range(12,0,-1) :
-        
-        print(i, end = "")
-        print(" " * 5, end = " ")
-        try :
-            print(feedback_list[i-1], end = " ")
-        except IndexError :
-            pass
-        print(" "* 5 , end = " ")
-        try :
-            print(gissningar_list[i-1])
-        except IndexError :
-            print("")
+
+    print(f"{'DRAG#':<10}{'Drag':<15}{'Feedback':<30}")
+    print("-"*33)
+    for i in range(12, 0, -1):
+        try:
+            drag = gissningar_list[i-1]
+        except IndexError:
+            drag = ""
+
+        try:
+            feedback = feedback_list[i-1]
+        except IndexError:
+            feedback = ""
+
+        print(f"{i:<10}{drag:<15}{feedback:<30}") 
 
     if win_state == False :
         while True :
